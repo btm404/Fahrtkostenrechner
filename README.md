@@ -17,6 +17,7 @@ Server, ohne Tracking, ohne externe Abhängigkeiten.
 | **Energiepreis** | Vorbelegte Durchschnittspreise, durch den eigenen Preis ersetzbar; bei Strom Laden zu Hause oder Schnellladen mit Ladeverlusten |
 | **Verschleiß** | Wahlweise zuschaltbar: Werkstatt, Verschleißteile und Reifen anteilig je Kilometer, Richtwert je Klasse oder eigener Wert |
 | **Pendeln** | Hochrechnung auf Monat und Jahr nach Fahrtagen pro Woche und Wochen pro Jahr, auch je Person |
+| **Drucken & Teilen** | Ergebnisbericht als Druck oder PDF; Link mit den eigenen Eingaben |
 
 ---
 
@@ -26,7 +27,12 @@ Entfernung, Antrieb und Fahrzeugklasse wählen – alle Ergebnisse aktualisieren
 sich bei jeder Eingabe. Die Klasse belegt Verbrauch und Verschleiß mit
 Richtwerten vor; beide Felder lassen sich überschreiben. Preise und
 Ladeverluste sind ebenfalls vorbelegt und werden durch eigene Werte ersetzt.
-Dezimalzahlen mit Komma oder Punkt.
+Dezimalzahlen mit Komma; große Zahlen erhalten beim Verlassen des Feldes
+Tausenderpunkte.
+
+„Drucken / als PDF“ öffnet den Druckdialog mit einem Ergebnisbericht auf A4.
+„Teilen“ erzeugt einen Link mit den Eingaben hinter „#“ – dieser Teil wird
+nicht an einen Server übertragen.
 
 Sämtliche Berechnungen laufen ausschließlich im Browser; Eingaben werden weder
 gespeichert noch übertragen.
@@ -50,34 +56,50 @@ Rechnung:
 - Pendeln: Fahrten pro Jahr = Fahrtage pro Woche × Wochen pro Jahr;
   Jahr = Summe × Fahrten; Monat = Jahr / 12
 
-Vorbelegte Preise: Super E10 1,939 €/l und Diesel 2,170 €/l (ADAC-Monatsmittel
-November 2026), Haushaltsstrom 37 ct/kWh (BDEW, Durchschnitt 2026),
-Schnellladen 61 ct/kWh (Lichtblick-Ladesäulencheck, November 2026).
-Ladeverluste vorbelegt mit 10 % zu Hause und 5 % beim Schnellladen (ADAC 2026:
-Wallbox 5–7 %, Haushaltssteckdose 13–24 %). Der Verbrauch ist als Wert laut
-Bordcomputer gemeint, also ohne Ladeverluste.
+Vorbelegte Preise: Super E10 1,939 €/l und Diesel 2,170 €/l (ADAC,
+Monatsmittel November 2026), Haushaltsstrom 37 ct/kWh (BDEW, Durchschnitt
+2026), Schnellladen 61 ct/kWh (Lichtblick-Ladesäulencheck 2026, Tarife ohne
+Grundgebühr, erhoben im September 2026).
 
-Richtwerte je Fahrzeugklasse (gerundete Praxiswerte, keine Herstellerangaben;
-Verschleiß orientiert an ADAC-Werkstattkosten für Inspektion, Verschleiß und
-Reifen bei 15.000 km im Jahr, größere Klassen fortgeschrieben):
+Ladeverluste: ADAC-Messung 08/2026 an fünf E-Autos – Wallbox 11 kW
+5,1–7,0 %, Haushaltssteckdose 12,7–24,2 %; Schnellladen laut ADAC 05/2025
+5–15 %, vor allem für das Aufheizen eines kalten Akkus. Vorbelegt: zu Hause
+10 % (Puffer für kalte Tage), Schnellladen 5 % (warmer Akku). Der Verbrauch
+ist als Wert laut Bordcomputer gemeint, also ohne Ladeverluste.
+
+Richtwerte je Fahrzeugklasse. Verbrauch: gerundete Praxiswerte, keine
+Herstellerangaben. Verschleiß: Werkstattkosten der ADAC-Autokostenrechnung
+2026 (Inspektion, Verschleißreparaturen, Reifen; Neuwagen, 5 Jahre,
+15.000 km im Jahr), umgerechnet mit ct/km = €/Monat × 12 / 15.000 × 100
+= €/Monat × 0,08. Beispiele: Dacia Sandero 51 € = 4,1 ct, Opel Corsa
+Electric 64 € = 5,1 ct, Opel Corsa 1.2 76 € = 6,1 ct, VW Golf 1.5 TSI
+65 € = 5,2 ct, VW ID.3 Pro 64 € = 5,1 ct, Škoda Octavia Combi 80 € = 6,4 ct,
+VW Tiguan meist 71–94 € = 5,7–7,5 ct, VW Multivan 83 € = 6,6 ct.
 
 | Klasse | Benzin l/100 km | Diesel l/100 km | Strom kWh/100 km | Verschleiß ct/km |
 |--------|-----------------|-----------------|------------------|------------------|
-| Kleinwagen | 5,8 | 4,7 | 15 | 4,5 |
+| Kleinwagen | 5,8 | 4,7 | 15 | 5,0 |
 | Kompaktklasse | 6,5 | 5,2 | 17 | 5,0 |
-| Mittelklasse | 7,2 | 5,8 | 18 | 5,5 |
-| SUV | 8,0 | 6,6 | 20 | 6,0 |
+| Mittelklasse | 7,2 | 5,8 | 18 | 6,5 |
+| SUV | 8,0 | 6,6 | 20 | 6,5 |
 | Van / Transporter | 9,0 | 7,8 | 24 | 6,5 |
 
-Der Verschleiß-Richtwert gilt für alle Antriebe gleich. Für Elektroautos ist er
-eher hoch angesetzt: Inspektionen sind laut ADAC-Stichprobe (Januar 2026) im
-Schnitt rund ein Drittel günstiger als bei vergleichbaren Verbrennern.
+Der Verschleiß-Richtwert gilt für alle Antriebe gleich: Inspektionen sind bei
+E-Autos laut ADAC-Stichprobe (veröffentlicht 03.02.2026) im Schnitt rund ein
+Drittel günstiger, in der ADAC-Autokostenrechnung liegen ihre
+Werkstattkosten samt Reifen trotzdem etwa auf Verbrenner-Niveau. Ältere
+Fahrzeuge und Premiummarken liegen oft deutlich höher.
 
-Nicht berücksichtigt: Wertverlust, Versicherung, Steuer und
-Finanzierung (keine Vollkostenrechnung).
+Pendeln: vorbelegt 44 Wochen – 52 Wochen abzüglich 30 Urlaubstagen
+(6 Wochen) und rund 10 Feiertagen (2 Wochen).
 
-Stand: Dezember 2026. Quellen: ADAC (Kraftstoffpreise, Ladeverluste,
-Autokosten, Inspektionskosten E-Auto vs. Verbrenner), BDEW-Strompreisanalyse 08/2026, Lichtblick-Ladesäulencheck 2026.
+Nicht berücksichtigt: Wertverlust, Versicherung, Steuer, Finanzierung und
+CO₂ (keine Vollkostenrechnung).
+
+Stand: Dezember 2026. Quellen: ADAC (Kraftstoffpreise November 2026,
+Ladeverluste 08/2026 und 05/2025, Autokosten 2026, Inspektionskosten E-Auto
+und Verbrenner 02/2026), BDEW-Strompreisanalyse Herbst 2026,
+Lichtblick-Ladesäulencheck 2026.
 
 ---
 
@@ -86,6 +108,8 @@ Autokosten, Inspektionskosten E-Auto vs. Verbrenner), BDEW-Strompreisanalyse 08/
 - Eine einzige HTML-Datei, reines HTML/CSS/JavaScript, keine Frameworks.
 - Vollständig offline lauffähig; keine Online-Abrufe.
 - Keine Cookies, keine Speicherung auf dem Gerät, kein Tracking.
+- Strenge Content Security Policy: Die Seite darf nichts von außen nachladen.
+- Hell- und Dunkelmodus (folgt der Geräteeinstellung, im Zahnrad umschaltbar).
 - `index.html` ist minifiziert.
 
 ---
