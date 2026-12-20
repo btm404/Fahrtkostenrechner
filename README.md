@@ -4,7 +4,7 @@ Sprit-, Strom- und Verschleißkosten einer Fahrt – mit Fahrzeugklassen,
 Aufteilung auf Personen und Pendelkosten. Als einzelnes HTML-Dokument, ohne
 Server, ohne Tracking, ohne externe Abhängigkeiten.
 
-**Live:** https://btm404.github.io/Fahrtkostenrechner/
+**Live:** https://www.btm404.de/Fahrtkostenrechner/
 
 ---
 
@@ -123,5 +123,6 @@ Siehe [OFL.txt](OFL.txt).
 
 ---
 
-© 2026 tangomike. Alle Rechte vorbehalten. Siehe [LICENSE](LICENSE).
-[Übersicht & Datenschutz](https://btm404.github.io/)
+© 2026 tangomike. Alle Rechte vorbehalten – auch an Logo, Favicon, Grafiken, Texten und Gestaltung sowie an den Zeichen „btm404“ und „tangomike“; jede Verwendung, auch auszugsweise oder zum Training von Software, nur mit schriftlicher Genehmigung. Siehe [LICENSE](LICENSE).
+Kontakt, Lob und Tadel: operator@btm404.de
+[Übersicht & Datenschutz](https://www.btm404.de/)
